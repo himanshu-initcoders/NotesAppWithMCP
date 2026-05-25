@@ -1,0 +1,30 @@
+{
+  "name": "notes-mcp-server",
+  "version": "1.0.0",
+  "description": "Real MCP Server for Notes App (Streamable HTTP transport)",
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "dev": "ts-node-esm src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "drizzle-orm": "^0.36.0",
+    "postgres": "^3.4.4",
+    "bcryptjs": "^2.4.3",
+    "express": "^4.21.1",
+    "dotenv": "^16.4.5",
+    "@google/generative-ai": "^0.21.0",
+    "openai": "^4.67.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.0",
+    "@types/bcryptjs": "^2.4.6",
+    "@types/node": "^20",
+    "typescript": "^5",
+    "ts-node": "^10.9.2"
+  }
+}

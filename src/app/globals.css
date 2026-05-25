@@ -1,0 +1,183 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: 'Playfair Display', serif;
+  --font-sans: 'Lora', serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Parchment palette */
+  --bg-base: #fdf7ed;
+  --bg-card: #fefcf8;
+  --bg-subtle: #f5e0c4;
+  --ink-primary: #2a1c11;
+  --ink-secondary: #61432b;
+  --ink-muted: #9b7248;
+  --ink-faint: #c4aa87;
+  --accent: #5e8553;
+  --accent-light: #cddbc6;
+  --danger: #c0392b;
+  --border: #dcc9a8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-base);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  min-height: 100vh;
+  /* Subtle paper grain texture via CSS */
+  background-image:
+    radial-gradient(ellipse at 20% 50%, rgba(155, 114, 72, 0.04) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 20%, rgba(94, 133, 83, 0.03) 0%, transparent 60%);
+}
+
+/* ── Typography ───────────────────────────────────────────────────────────── */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+}
+
+code, pre, .font-mono {
+  font-family: var(--font-mono);
+}
+
+/* ── Scrollbar ────────────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-base); }
+::-webkit-scrollbar-thumb {
+  background: var(--ink-faint);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--ink-muted); }
+
+/* ── Selection ────────────────────────────────────────────────────────────── */
+::selection {
+  background: rgba(94, 133, 83, 0.25);
+  color: var(--ink-primary);
+}
+
+/* ── Focus rings ──────────────────────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ── Note editor ──────────────────────────────────────────────────────────── */
+.note-editor {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.8;
+  color: var(--ink-primary);
+  resize: none;
+  background: transparent;
+}
+
+.note-editor:focus {
+  outline: none;
+}
+
+/* ── Prose content in notes ───────────────────────────────────────────────── */
+.note-prose {
+  font-family: var(--font-sans);
+  line-height: 1.75;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* ── Ink line decoration ──────────────────────────────────────────────────── */
+.ink-divider {
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--border), transparent);
+}
+
+/* ── Card hover lift ──────────────────────────────────────────────────────── */
+.card-lift {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.card-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(42, 28, 17, 0.12);
+}
+
+/* ── Shine effect on buttons ──────────────────────────────────────────────── */
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+}
+.btn-shine::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -60%;
+  width: 40%;
+  height: 200%;
+  background: linear-gradient(
+    to right,
+    rgba(255,255,255,0) 0%,
+    rgba(255,255,255,0.3) 50%,
+    rgba(255,255,255,0) 100%
+  );
+  transform: skewX(-20deg);
+  transition: left 0.5s ease;
+}
+.btn-shine:hover::after {
+  left: 120%;
+}
+
+/* ── Stagger animation helpers ────────────────────────────────────────────── */
+.stagger-1 { animation-delay: 0.05s; }
+.stagger-2 { animation-delay: 0.10s; }
+.stagger-3 { animation-delay: 0.15s; }
+.stagger-4 { animation-delay: 0.20s; }
+.stagger-5 { animation-delay: 0.25s; }
+
+/* ── Note color bands ─────────────────────────────────────────────────────── */
+.note-color-default { --note-accent: #c4aa87; }
+.note-color-rose     { --note-accent: #f9a8a8; }
+.note-color-amber    { --note-accent: #fcd48a; }
+.note-color-emerald  { --note-accent: #86c99a; }
+.note-color-sky      { --note-accent: #87bfee; }
+.note-color-violet   { --note-accent: #c4a8f9; }
+
+/* ── Loading skeleton ─────────────────────────────────────────────────────── */
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--bg-subtle) 25%,
+    var(--bg-card) 50%,
+    var(--bg-subtle) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 4px;
+}
+
+/* ── Chat bubble ──────────────────────────────────────────────────────────── */
+.chat-user   { background: var(--ink-secondary); color: #fdf7ed; }
+.chat-ai     { background: var(--bg-card); border: 1px solid var(--border); }
+
+/* ── Pinned ribbon ────────────────────────────────────────────────────────── */
+.pin-ribbon {
+  position: absolute;
+  top: 0;
+  right: 12px;
+  width: 18px;
+  height: 28px;
+  background: var(--ink-muted);
+  clip-path: polygon(0 0, 100% 0, 100% 80%, 50% 100%, 0 80%);
+}
